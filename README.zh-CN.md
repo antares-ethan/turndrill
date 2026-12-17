@@ -1,18 +1,22 @@
 # TurnDrill
 
-[English](README.md) · MIT · Node.js 22+ · ESM · 零运行时依赖
+[English](README.md) · MIT · Node.js 22+ · ESM · 零运行时依赖 · <a href="https://www.npmjs.com/package/turndrill"><img src="https://img.shields.io/badge/npm-0.1.1-CB3837?style=flat-square&amp;logo=npm" alt="TurnDrill 0.1.1 on npm" /></a>
 
-一次请求以 `turn/completed` 结束，里面的 `status` 却可能是 `failed`。你的宿主会误报成功吗？如果解码器不认识新的错误码，会丢掉这条终态通知吗？
+**智能体执行失败，客户端却报告成功？** 即使收到 `turn/completed`，也要检查其中的 `status` 是否为 `failed`。
 
-TurnDrill 在本地重放六组合成的 Codex app-server 通知，每组都在同一线程再发一轮成功输入，检查宿主能否恢复。无需账号、模型或在线服务。
-
-## 先试一遍
-
-在空目录运行以下命令，从 [npm](https://www.npmjs.com/package/turndrill) 下载指定版本并启动演示宿主。预期输出六行 PASS。
+在空目录用 **Node.js 22+** 运行。TurnDrill 用示例客户端在本地重放六组合成的 Codex app-server 输入。预期输出 **6 行 PASS**，无需 API 密钥，也不调用模型。
 
 ```sh
 npx --yes turndrill@0.1.1 demo
 ```
+
+[**查看误报，对比修复结果 →**](https://antares-ethan.github.io/turndrill/#zh) · [GitHub Release](https://github.com/antares-ethan/turndrill/releases/tag/v0.1.1)
+
+<a href="https://antares-ethan.github.io/turndrill/#zh"><img src="https://raw.githubusercontent.com/antares-ethan/turndrill/main/docs/turn-check.gif" alt="同一条失败通知，faulty 误报 completed，healthy 正确报告 failed，同一线程下一轮正常完成。" width="560" /></a>
+
+图中是另行运行 `check` 的结果摘要。对同一条 `terminal-known` 输入，`faulty` 误报成功，`healthy` 正确报告失败，随后同一线程的下一轮正常完成。
+
+### 从 GitHub 试用
 
 也可以从 GitHub Release 直接运行同一版本的安装包。
 
@@ -91,3 +95,5 @@ console.log(sha256(batch));
 ```
 
 源码 ZIP 解压后依次执行 `npm ci --ignore-scripts`、`npm test` 和 `npm pack`。编译器与 Node 类型仅供开发。源码 ZIP 内含历史桥接程序、固定版本、复现步骤和验证脚本，不含上游源码或工具。
+
+两个 README 都会打进 npm 包。要复现已发布的 0.1.1，请使用 [v0.1.1 源码](https://github.com/antares-ethan/turndrill/tree/v0.1.1)。`main` 上的文档更新会改变重新打包的校验和，已发布的包保持不变。

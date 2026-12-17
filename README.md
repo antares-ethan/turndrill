@@ -1,18 +1,22 @@
 # TurnDrill
 
-[简体中文](README.zh-CN.md) · MIT · Node.js 22+ · ESM · zero runtime dependencies
+[简体中文](README.zh-CN.md) · MIT · Node.js 22+ · ESM · zero runtime dependencies · <a href="https://www.npmjs.com/package/turndrill"><img src="https://img.shields.io/badge/npm-0.1.1-CB3837?style=flat-square&amp;logo=npm" alt="TurnDrill 0.1.1 on npm" /></a>
 
-A `turn/completed` event can carry `status: "failed"`. Does your host report success anyway? What if a new error code makes the decoder drop that event altogether?
+**Your agent failed. Did your client report success?** A `turn/completed` event can still carry `status: "failed"`.
 
-TurnDrill replays six synthetic Codex app-server sequences locally. A second prompt on the same thread checks recovery after each one. No account, model or live service is required.
-
-## Try it
-
-Run this in an empty directory to try [TurnDrill on npm](https://www.npmjs.com/package/turndrill). The demo uses a toy host and prints six PASS lines.
+Run this in an empty directory with **Node.js 22+**. TurnDrill replays six synthetic Codex app-server cases locally against a sample client. Expect **6 PASS** lines. No API key or model calls.
 
 ```sh
 npx --yes turndrill@0.1.1 demo
 ```
+
+[**See the false success and compare the fix →**](https://antares-ethan.github.io/turndrill/) · [GitHub Release](https://github.com/antares-ethan/turndrill/releases/tag/v0.1.1)
+
+<a href="https://antares-ethan.github.io/turndrill/"><img src="https://raw.githubusercontent.com/antares-ethan/turndrill/main/docs/turn-check.gif" alt="A failed turn appears as completed in the faulty client. The healthy client reports failed, then completes the next turn." width="560" /></a>
+
+This separate `check` comparison uses the same `terminal-known` input twice. The `faulty` client reports success. The `healthy` client catches the failure and completes the next turn on the same thread.
+
+### Try it from GitHub
 
 You can also run the same tarball directly from the GitHub Release.
 
@@ -91,3 +95,5 @@ console.log(sha256(batch));
 ```
 
 From the source ZIP run `npm ci --ignore-scripts`, `npm test` and `npm pack`. The compiler and Node types are development dependencies. The source ZIP also includes the historical bridges, pinned sources list, replay instructions and a verifier. Upstream code and tools are excluded.
+
+Both READMEs ship in the npm tarball. To rebuild the published version, use the [v0.1.1 source](https://github.com/antares-ethan/turndrill/tree/v0.1.1). Documentation changes on `main` change the checksum of a fresh pack. The published package is unchanged.
