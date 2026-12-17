@@ -1,0 +1,22 @@
+{
+  "name": "turndrill",
+  "version": "0.1.1",
+  "description": "Offline regression probes for Codex app-server turn handling",
+  "license": "MIT",
+  "repository": "github:antares-ethan/turndrill",
+  "homepage": "https://github.com/antares-ethan/turndrill#readme",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "turndrill": "dist/cli.js" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist/*.js", "dist/*.d.ts", "README.zh-CN.md", "examples/consumer.mjs", "examples/sample.mjs", "examples/offline.sh", "INTEGRATION.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3"
+  }
+}

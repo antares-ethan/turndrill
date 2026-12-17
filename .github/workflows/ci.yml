@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test
+      - name: Check the installed CLI and ESM API
+        run: |
+          tgz=$(npm pack --silent --pack-destination "$RUNNER_TEMP")
+          cd "$(mktemp -d)"
+          npm install --offline --ignore-scripts --no-audit --no-fund --prefix "$PWD" "$RUNNER_TEMP/$tgz"
+          node --input-type=module -e 'import {scenarios} from "turndrill"; if (scenarios.length !== 6) process.exit(1)'
+          bin=./node_modules/.bin/turndrill
+          "$bin" demo
+          for pair in healthy:0 faulty:1 silent:2; do
+            rc=0
+            "$bin" check --json -- node "$PWD/node_modules/turndrill/examples/consumer.mjs" "${pair%:*}" || rc=$?
+            test "$rc" = "${pair#*:}"
+          done

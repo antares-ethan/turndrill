@@ -1,0 +1,4 @@
+acp0 agentclientprotocol/codex-acp 377112eed889d87a5ff462275449f0d0beac0d92
+acp1 agentclientprotocol/codex-acp f5f5f8041abe3f30ad58b78a74ed44a909cfccd3
+t30 pingdotgg/t3code f80be8e0374d75dc74f0e4c5011d93a6e2e170f8
+t31 pingdotgg/t3code 997e3f37f7c695782d94c2abfe875a3dc272e73a

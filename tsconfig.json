@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "strict": true, "module": "NodeNext", "target": "ES2022",
+    "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true,
+    "declaration": true, "outDir": "dist", "rootDir": "src",
+    "noEmitOnError": true
+  },
+  "include": ["src/**/*.ts"]
+}
