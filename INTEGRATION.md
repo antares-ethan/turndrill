@@ -1,5 +1,14 @@
 # Bridge contract v1 · 宿主接入
 
+Install [TurnDrill from npm](https://www.npmjs.com/package/turndrill) as a development dependency with Node.js 22 or later. Run the demo to verify the CLI before connecting your own bridge.
+
+使用 Node.js 22 或更高版本，将 TurnDrill 安装为开发依赖。先用内置演示验证 CLI，再接入自己的桥接程序。
+
+```sh
+npm install --ignore-scripts --save-dev turndrill@0.1.1
+./node_modules/.bin/turndrill demo
+```
+
 The unit of work is one case with two sequential turns. Run a trusted executable with absolute paths. The CLI creates a clean working directory per case and gives the child a minimal environment with scratch home and temp paths, Node's binary directory and system command paths. It does not forward arbitrary credentials. This is **not a security sandbox**. Disable live backends and enforce network and filesystem isolation in your test environment. Never launch a personal logged-in CLI.
 
 ```sh

@@ -8,7 +8,13 @@ TurnDrill replays six synthetic Codex app-server sequences locally. A second pro
 
 ## Try it
 
-Run in an empty directory. npm downloads the pinned GitHub Release tarball and runs a toy host. Expect six PASS lines. This command does not look up TurnDrill by name on the npm registry.
+Run this in an empty directory to try [TurnDrill on npm](https://www.npmjs.com/package/turndrill). The demo uses a toy host and prints six PASS lines.
+
+```sh
+npx --yes turndrill@0.1.1 demo
+```
+
+You can also run the same tarball directly from the GitHub Release.
 
 ```sh
 npm exec --yes --ignore-scripts --package=https://github.com/antares-ethan/turndrill/releases/download/v0.1.1/turndrill-0.1.1.tgz -- turndrill demo
@@ -26,6 +32,16 @@ npm exec --yes --ignore-scripts --package=https://github.com/antares-ethan/turnd
 These checks use synthetic peers and pinned historical code. ACP v1 ran without sessionFailure capability. T3 coverage ends at client notification dispatch and excludes orchestration and UI. The results imply neither a current vulnerability nor upstream adoption.
 
 ## Use it in a project
+
+Install the development dependency at your project root and run the local CLI. Commit the lockfile so CI can use the same version.
+
+```sh
+npm install --ignore-scripts --save-dev turndrill@0.1.1
+bin=./node_modules/.bin/turndrill
+"$bin" demo
+```
+
+### Offline installation
 
 Download in a clean directory and compare the file with [SHA256SUMS](https://github.com/antares-ethan/turndrill/releases/download/v0.1.1/SHA256SUMS). Installation and all checks can then run offline.
 

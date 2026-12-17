@@ -8,7 +8,13 @@ TurnDrill 在本地重放六组合成的 Codex app-server 通知，每组都在�
 
 ## 先试一遍
 
-在空目录运行。首次用 npm 从 GitHub Release 下载固定版本，演示宿主应返回六行 PASS。此命令不从 npm 注册表按包名安装。
+在空目录运行以下命令，从 [npm](https://www.npmjs.com/package/turndrill) 下载指定版本并启动演示宿主。预期输出六行 PASS。
+
+```sh
+npx --yes turndrill@0.1.1 demo
+```
+
+也可以从 GitHub Release 直接运行同一版本的安装包。
 
 ```sh
 npm exec --yes --ignore-scripts --package=https://github.com/antares-ethan/turndrill/releases/download/v0.1.1/turndrill-0.1.1.tgz -- turndrill demo
@@ -26,6 +32,16 @@ npm exec --yes --ignore-scripts --package=https://github.com/antares-ethan/turnd
 只检查固定历史版本，对端和输入均为合成数据。ACP v1 未协商 sessionFailure，T3 只到客户端通知分发层，未执行编排层和界面。这些结果不代表当前版本存在问题或上游采用了本工具。
 
 ## 在项目中使用
+
+在项目根目录安装开发依赖并运行本地 CLI。提交生成的锁文件，便于 CI 复用同一版本。
+
+```sh
+npm install --ignore-scripts --save-dev turndrill@0.1.1
+bin=./node_modules/.bin/turndrill
+"$bin" demo
+```
+
+### 离线安装
 
 在干净目录下载后，可对照 [SHA256SUMS](https://github.com/antares-ethan/turndrill/releases/download/v0.1.1/SHA256SUMS) 核对文件。安装和测试可全程断网。
 
