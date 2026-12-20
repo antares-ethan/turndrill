@@ -85,6 +85,14 @@ Known and unknown refer to the old T3 schema. `modelNotFound` is a forward-compa
 
 Exit **0** for all pass, **1** for a mismatch, **2** for any inconclusive case, **64** for invalid arguments. With mixed results, inspect `--json` for each verdict. Missing, unbound or malformed observations, startup failures and timeouts are inconclusive. A proven decoder drop requires explicit evidence.
 
+## Agent Skill
+
+Install the [TurnDrill skill](skills/turndrill/SKILL.md) with the [Skills CLI](https://github.com/vercel-labs/skills) so a coding agent can run the offline probes or help wire a custom bridge into your client.
+
+```sh
+npx skills add antares-ethan/turndrill --skill turndrill
+```
+
 ## Import or build
 
 ```js

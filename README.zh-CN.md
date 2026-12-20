@@ -85,6 +85,14 @@ cp node_modules/turndrill/examples/consumer.mjs ./consumer.mjs
 
 退出码 **0** 全部通过，**1** 发现回归，**2** 至少一项未判定，**64** 参数错误。混合结果用 `--json` 查看每项。缺少有效观测、标识不符、启动异常、超时均为未判定。要报告解码丢弃，必须提供直接证据。
 
+## Agent Skill
+
+也可以通过 [Skills CLI](https://github.com/vercel-labs/skills) 安装 [TurnDrill Skill](skills/turndrill/SKILL.md)，让编程助手直接运行离线探针或协助接入宿主桥接程序。
+
+```sh
+npx skills add antares-ethan/turndrill --skill turndrill
+```
+
 ## 导入与构建
 
 ```js

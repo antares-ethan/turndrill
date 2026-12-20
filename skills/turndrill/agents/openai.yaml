@@ -1,0 +1,4 @@
+interface:
+  display_name: "TurnDrill"
+  short_description: "Test Codex app-server clients for false-success turn bugs offline"
+  default_prompt: "Use $turndrill to verify how my Codex app-server client handles failed turns and recovery offline, without making live model calls."
